@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf1fa">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Записывай сны, превращай их в изображения и собирай свою галерею.">
+  <title>Глубина сна — дневник сновидений</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./ocean.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <canvas id="ocean" aria-hidden="true"></canvas>
+  <div class="surface" aria-hidden="true"></div>
+  <header class="top">
+    <a class="wordmark" href="#write" aria-label="Глубина сна, главная">
+      <span class="mark" aria-hidden="true"></span><span>ГЛУБИНА<span class="wordmark-space"> </span>СНА</span>
+    </a>
+    <button class="nav-button" id="nav" type="button" aria-controls="diary">
+      <span class="icon icon-stack" aria-hidden="true"></span><span id="nav-label">Мои сны</span>
+    </button>
+  </header>
+  <main>
+    <section class="writer" id="writer" aria-labelledby="write-title">
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>ДНЕВНИК СНОВИДЕНИЙ</p>
+        <h1 id="write-title">Запиши свой <em>сон</em></h1>
+        <p class="subtitle">Расскажи, что тебе приснилось, и преврати сон в изображение.</p>
+      </div>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="dream">Текст сна</label>
+        <textarea id="dream" name="dream" maxlength="1600" placeholder="Мне приснилось, что…" required></textarea>
+        <div class="composer-bar">
+          <div class="composer-tools">
+            <button type="button" class="quiet-button" id="save"><span class="icon icon-bookmark" aria-hidden="true"></span>Сохранить</button>
+            <output id="count" for="dream">0 / 1600</output>
+          </div>
+          <button type="submit" class="primary" id="generate"><span class="spark" aria-hidden="true">✦</span> Создать изображение</button>
+        </div>
+      </form>
+      <p class="status" id="status" role="status"></p>
+    </section>
+    <section class="diary" id="diary" aria-labelledby="diary-title" hidden>
+      <div class="intro">
+        <p class="eyebrow"><span aria-hidden="true"></span>ДНЕВНИК СНОВИДЕНИЙ</p>
+        <h1 id="diary-title" tabindex="-1">Мои <em>сны</em></h1>
+      </div>
+      <p class="empty-diary" id="empty">Здесь появятся твои записи и изображения.</p>
+      <div class="gallery" id="gallery" aria-label="Сохранённые сны"></div>
+      <p class="gallery-count" id="gallery-count"></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <span><span class="footer-dot" aria-hidden="true"></span>Дневник хранится в этом браузере</span>
+    <button class="quiet-button" id="service" type="button">О генерации</button>
+  </footer>
+  <dialog id="connection" aria-labelledby="connection-title">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <p class="eyebrow">ГЕНЕРАЦИЯ ИЗОБРАЖЕНИЙ</p>
+    <h2 id="connection-title">Подключить Pollinations</h2>
+    <p id="connection-copy">Генерация использует баланс твоего аккаунта Pollinations. При создании изображения сервис получит текст сна. Ты можешь задать лимит расходов при подключении.</p>
+    <div class="dialog-actions">
+      <button type="button" class="primary" id="connect">Подключить</button>
+      <button type="button" class="quiet-button" id="disconnect" hidden>Отключить</button>
+    </div>
+    <p id="connection-status" class="dialog-status" role="status"></p>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <p class="eyebrow" id="detail-date"></p>
+    <h2 id="detail-title">Сон</h2>
+    <img id="detail-image" alt="Изображение по описанию сна" hidden>
+    <p id="detail-text"></p>
+    <div class="dialog-actions">
+      <a class="primary" id="download" download="dream.png" hidden>Скачать изображение</a>
+      <button class="primary" id="detail-generate" type="button" hidden>Создать изображение</button>
+    </div>
+    <p id="detail-status" class="dialog-status" role="status"></p>
+  </dialog>
+</body>
+</html>
